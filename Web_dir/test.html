@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>경로 테스트</title>
+</head>
+<body>
+    <h1>경로 테스트</h1>
+    <div id="test"></div>
+    <script>
+        const models = [
+            { folder: '1.GT', name: 'Ground Truth', prefix: 'gt_', numDigits: 2 },
+            { folder: '2.VISinger2_Base', name: 'VISinger2', prefix: 'dual_flow_mas_sample_', numDigits: 3 },
+            { folder: '3.VISinger2_NF', name: 'VISinger2_NF', prefix: 'dual_flow_mas_sample_', numDigits: 3 },
+            { folder: '4.VISinger2_CFM', name: 'VISinger2_CFM', prefix: 'fm_dual_flow_mas_sample_', numDigits: 3 }
+        ];
+
+        const testDiv = document.getElementById('test');
+        let html = '<h2>Sample 1에 대한 생성 경로:</h2><ul>';
+        
+        models.forEach(model => {
+            const paddedNum = String(1).padStart(model.numDigits, '0');
+            const path = `../Wav_dir/${model.folder}/${model.prefix}${paddedNum}.wav`;
+            html += `<li><strong>${model.name}:</strong> ${path}</li>`;
+        });
+        
+        html += '</ul>';
+        testDiv.innerHTML = html;
+        
+        console.log('생성된 경로들:');
+        models.forEach(model => {
+            const paddedNum = String(1).padStart(model.numDigits, '0');
+            const path = `../Wav_dir/${model.folder}/${model.prefix}${paddedNum}.wav`;
+            console.log(`${model.name}: ${path}`);
+        });
+    </script>
+</body>
+</html>
+

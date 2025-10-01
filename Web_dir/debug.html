@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>디버그 페이지</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 2px solid red; padding: 10px; text-align: center; }
+        th { background: #f0f0f0; }
+    </style>
+</head>
+<body>
+    <h1>테이블 구조 디버그</h1>
+    <table id="testTable">
+        <thead>
+            <tr>
+                <th>Sample</th>
+                <th>Ground Truth</th>
+                <th>VISinger2</th>
+                <th>VISinger2 NF</th>
+                <th>VISinger2 CFM</th>
+            </tr>
+        </thead>
+        <tbody id="testBody">
+            <!-- JavaScript로 생성 -->
+        </tbody>
+    </table>
+
+    <h2>생성된 HTML 구조:</h2>
+    <pre id="htmlOutput"></pre>
+
+    <script>
+        const models = [
+            { folder: '1.GT', name: 'Ground Truth', prefix: 'gt_', numDigits: 2 },
+            { folder: '2.VISinger2_Base', name: 'VISinger2', prefix: 'dual_flow_mas_sample_', numDigits: 3 },
+            { folder: '3.VISinger2_NF', name: 'VISinger2_NF', prefix: 'dual_flow_mas_sample_', numDigits: 3 },
+            { folder: '4.VISinger2_CFM', name: 'VISinger2_CFM', prefix: 'fm_dual_flow_mas_sample_', numDigits: 3 }
+        ];
+
+        function createTestRow(sampleNumber) {
+            const tr = document.createElement('tr');
+            
+            // 샘플 번호
+            const tdNumber = document.createElement('td');
+            tdNumber.textContent = `Sample ${sampleNumber}`;
+            tr.appendChild(tdNumber);
+            
+            console.log(`Row ${sampleNumber}: 샘플 번호 셀 추가됨`);
+            
+            // 각 모델
+            models.forEach((model, index) => {
+                const td = document.createElement('td');
+                td.textContent = `${model.name} - ${sampleNumber}`;
+                td.style.background = ['#ffcccc', '#ccffcc', '#ccccff', '#ffffcc'][index];
+                tr.appendChild(td);
+                console.log(`Row ${sampleNumber}: ${model.name} 셀 추가됨 (총 ${tr.children.length}개 셀)`);
+            });
+            
+            console.log(`Row ${sampleNumber} 완성: 총 ${tr.children.length}개 셀`);
+            return tr;
+        }
+
+        const tbody = document.getElementById('testBody');
+        
+        // 3개 샘플만 테스트
+        for (let i = 1; i <= 3; i++) {
+            const row = createTestRow(i);
+            tbody.appendChild(row);
+        }
+
+        // HTML 구조 출력
+        setTimeout(() => {
+            document.getElementById('htmlOutput').textContent = tbody.innerHTML;
+        }, 100);
+    </script>
+</body>
+</html>
+

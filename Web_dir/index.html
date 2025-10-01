@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>가창 음성 합성 데모 - Singing Voice Synthesis Demo</title>
+    <link rel="stylesheet" href="/Web_dir/css/style.css?v=4">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Singing Voice Synthesis Demo</h1>
+            <h2>가창 음성 합성 데모</h2>
+            <p class="subtitle">Ground Truth 음성과 각 모델의 생성 음성 비교</p>
+        </header>
+
+        <main>
+            <!-- 샘플 테이블 -->
+            <div class="samples-section">
+                <table class="samples-table">
+                    <thead>
+                        <tr>
+                            <th>Sample</th>
+                            <th>Ground Truth</th>
+                            <th>VISinger2</th>
+                            <th>VISinger2 NF</th>
+                            <th>VISinger2 CFM</th>
+                        </tr>
+                    </thead>
+                    <tbody id="samplesTableBody">
+                        <!-- JavaScript로 동적 생성 -->
+                    </tbody>
+                </table>
+            </div>
+        </main>
+
+        <footer>
+            <p>🎧 헤드폰이나 스피커를 사용하여 고품질 음성을 감상해보세요</p>
+            <p class="note">총 <span id="totalSamples">50</span>개 샘플</p>
+        </footer>
+    </div>
+
+    <script src="/Web_dir/js/main_new.js?v=1"></script>
+</body>
+</html>
