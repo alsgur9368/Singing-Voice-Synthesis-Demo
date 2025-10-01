@@ -103,7 +103,7 @@ function createAudioCell(model, sampleNumber) {
     
     // 소스 생성
     const source = document.createElement('source');
-    source.src = `/Wav_dir/${model.folder}/${model.prefix}${paddedNum}.wav`;
+    source.src = `../Wav_dir/${model.folder}/${model.prefix}${paddedNum}.wav`;
     source.type = 'audio/wav';
     
     if (sampleNumber === 1) {
